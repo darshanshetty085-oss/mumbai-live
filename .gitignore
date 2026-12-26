@@ -1,0 +1,27 @@
+# Build output
+target/
+build/
+
+# Java / Maven
+*.class
+*.log
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+
+# Node / React (frontend comes later)
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
