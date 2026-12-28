@@ -1,4 +1,4 @@
-package com.darshan.mumbailivebackend;
+package com.darshan.mumbailivebackend.controller;
 
 import java.util.Map;
 
@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Health endpoint for Day 1.
+ * Health endpoint.
  * A controller receives the HTTP request and returns the response.
  * Later the service layer will hold the business logic.
  */

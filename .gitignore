@@ -7,6 +7,9 @@ build/
 *.log
 !.mvn/wrapper/maven-wrapper.jar
 
+# Local secrets (never commit real passwords)
+application-local.properties
+
 # IDE
 .idea/
 *.iml

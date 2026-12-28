@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: mumbai-live-db
+    environment:
+      POSTGRES_DB: mumbai_live
+      POSTGRES_USER: mumbai
+      POSTGRES_PASSWORD: mumbai123
+    ports:
+      - "5432:5432"
+    volumes:
+      - mumbai_live_data:/var/lib/postgresql/data
+volumes:
+  mumbai_live_data:

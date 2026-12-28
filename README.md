@@ -28,18 +28,25 @@ other commuters.
 - **Backend:** Java 21, Spring Boot 4.2.1, Spring Web MVC, Spring Data JPA,
   PostgreSQL driver, Bean Validation, Spring Boot Actuator, Lombok, Maven
 - **Frontend (coming later):** React
-- **Database (Day 2):** PostgreSQL
+- **Database:** PostgreSQL 18 (local), Hibernate `ddl-auto=update` for now
 
 ## Status
 
-Work in progress — Day 1.
+Day 2 complete — PostgreSQL connected, incidents table created.
 
 Done on Day 1:
 - Repository skeleton (`backend/`, `frontend/`, `README.md`)
 - Spring Boot backend generated with the dependencies above
 - Health endpoint: `GET /api/health` returns `Mumbai Live backend is running`
-- App runs without a database for now (see `application.properties`)
 
-Next (Day 2):
-- Connect PostgreSQL, remove the datasource auto-configuration exclusion
-- First JPA entity and repository for disruption reports
+Done on Day 2:
+- Backend connects to local PostgreSQL (`mumbai_live` database)
+- Password kept out of git: `application.properties` uses the `local` profile,
+  and the real password is in `application-local.properties` (ignored)
+- `Incident` entity with `IncidentType` enum (stored as STRING), plus
+  `IncidentRepository` extending `JpaRepository`
+- Hibernate creates the `incidents` table on startup
+- `HealthController` moved to the `controller` package
+
+Next (Day 3):
+- REST APIs to create, list, confirm and expire incidents
