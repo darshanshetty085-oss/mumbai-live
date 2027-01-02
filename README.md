@@ -28,11 +28,13 @@ other commuters.
 - **Backend:** Java 21, Spring Boot 4.2.1, Spring Web MVC, Spring Data JPA,
   PostgreSQL driver, Bean Validation, Spring Boot Actuator, Lombok, Maven
 - **Frontend (coming later):** React
-- **Database:** PostgreSQL 18 (local), Hibernate `ddl-auto=update` for now
+- **Database:** PostgreSQL 18, local native install (Docker is not set up yet;
+  `docker-compose.yml` is kept for later. Its password is for local dev only —
+  never reuse it). Hibernate `ddl-auto=update` for now.
 
 ## Status
 
-Day 2 complete — PostgreSQL connected, incidents table created.
+Day 3 complete — POST/GET incident APIs with DTOs and validation.
 
 Done on Day 1:
 - Repository skeleton (`backend/`, `frontend/`, `README.md`)
@@ -48,5 +50,14 @@ Done on Day 2:
 - Hibernate creates the `incidents` table on startup
 - `HealthController` moved to the `controller` package
 
-Next (Day 3):
-- REST APIs to create, list, confirm and expire incidents
+Done on Day 3:
+- `POST /api/incidents` creates a report and returns 201 Created
+- `GET /api/incidents` lists active reports (newest first), optional `?type=`
+  filter; expired reports (`expiresAt` in the past) are filtered by query
+- Request and response DTOs: the entity is never exposed directly, and the
+  client cannot set `id`, `confirmationCount`, `createdAt` or `expiresAt`
+- Bean Validation on input; `GlobalExceptionHandler` returns 400 with
+  field-level error messages
+
+Next (Day 4):
+- Confirm endpoint (`POST /api/incidents/{id}/confirm`) and duplicate merge

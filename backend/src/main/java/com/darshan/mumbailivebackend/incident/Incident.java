@@ -38,11 +38,8 @@ public class Incident {
 	@Column(nullable = false, length = 120)
 	private String title;
 
-	@Column(length = 500)
+	@Column(length = 1000)
 	private String description;
-
-	@Column(nullable = false)
-	private String area;
 
 	@Column(nullable = false)
 	private Double latitude;
@@ -50,10 +47,13 @@ public class Incident {
 	@Column(nullable = false)
 	private Double longitude;
 
-	@Column(nullable = false)
-	private int confirmationCount = 1;
+	@Column(nullable = false, length = 120)
+	private String locationName;
 
-	private LocalDateTime reportedAt;
+	@Column(nullable = false)
+	private int confirmationCount = 0;
+
+	private LocalDateTime createdAt;
 
 	private LocalDateTime expiresAt;
 
@@ -62,12 +62,11 @@ public class Incident {
 
 	@PrePersist
 	void onCreate() {
-		LocalDateTime now = LocalDateTime.now();
-		if (reportedAt == null) {
-			reportedAt = now;
+		if (createdAt == null) {
+			createdAt = LocalDateTime.now();
 		}
 		if (expiresAt == null) {
-			expiresAt = reportedAt.plusHours(3);
+			expiresAt = createdAt.plusHours(3);
 		}
 	}
 }
